@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cours CSS</title>
+    <link rel="stylesheet" href="debut.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Les bases en CSS</h1>
+    </header>
+    <main>
+      <div class="flexbox">
+        <h2>Flexbox</h2>
+        <ul>
+          <li>Boite1</li>
+          <li>Boite2</li>
+          <li>Boite3</li>
+        </ul>
+      </div>
+
+      <div class="grid">
+        <h2>Grid</h2>
+        <div class="grid-container">
+          <img src="./img/Logo css.png" alt="Logo CSS" />
+
+          <form action="">
+            <input type="text" id="firstname" placeholder="Prénom" />
+
+            <input type="text" id="surname" placeholder="Nom" />
+            <textarea
+              cols="30"
+              rows="10"
+              placeholder="Ici votre texte"
+            ></textarea>
+            <input type="submit" value="Valider" id="btn-submit" />
+          </form>
+        </div>
+      </div>
+      <div class="absolute">
+        <!-- le span est une div qui ne prend pas beaucoup place et qui n'est pas en block(ne prend pas toute la ligne) -->
+        <h2>Position Absolute</h2>
+        <span id="circle1"></span>
+        <span id="circle2"></span>
+      </div>
+    </main>
+  </body>
+</html>

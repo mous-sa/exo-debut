@@ -1,0 +1,179 @@
+/* ce font est utiliser pour importer rapidement la font sans enregistrer dan le projet */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Tagesschrift&display=swap");
+/* ce font est utiliser quand on telecharge la font et que lon veut utiliser  */
+@font-face {
+  font-family: "Bitcount", Verdana;
+  src: url(./font/Bitcount_Grid_Double/static/BitcountGridDouble-Medium.ttf);
+}
+body {
+  font-family: "bitcount";
+  background: url(./img/bd7ced4f7def2821446477c22d08006b.webp) center/cover;
+  /* Vh = 100% de la taille de l'ecran de l'utilisateur */
+  min-height: 100vh;
+}
+h1 {
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  /* vw: egale "view port wize" permet detre responsive. */
+  font-size: 8vw;
+  text-align: center;
+  letter-spacing: 3px;
+
+  text-shadow: -5px 1px 5px #00000047;
+  color: rgba(0, 166, 255, 0.71);
+
+  font-family: "Tagesschrift", system-ui;
+}
+main {
+  /* les height sont en px et les width(largeur) sont en pourcentage pour etre plus pratique; */
+  min-height: 500px;
+  width: 90%;
+  background: rgba(255, 255, 255, 0.494);
+  margin: 0 auto;
+  border: 2px solid blueviolet;
+  border-radius: 20px;
+  box-shadow: -3px 0px 20px 1px blue;
+  padding: 15px;
+}
+/* Flexbox */
+.flexbox,
+.grid,
+.absolute {
+  border: 2px solid greenyellow;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 20px;
+  min-height: 150px;
+}
+h2 {
+  margin: 0;
+  font-size: 10vw;
+}
+.flexbox ul {
+  padding: 0;
+  display: flex;
+  justify-content: space-around;
+}
+ul li {
+  list-style: none;
+  height: 160px;
+  width: 160px;
+  margin: 10px;
+  background: cyan;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+}
+/* Grid */
+.grid-container {
+  display: grid;
+  grid-template-columns: 30% 70%;
+}
+.grid img {
+  width: 80%;
+  margin: 20px auto;
+  display: block;
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  grid-template-areas:
+    "i1 i2"
+    "ta ta"
+    "vi bt";
+}
+input,
+textarea {
+  margin: 5px;
+  border: 1px solid palevioletred;
+  padding: 10px;
+  font-style: 1.1rem;
+  font-family: "bitcount";
+  resize: none;
+  border-radius: 5px;
+}
+textarea {
+  grid-area: ta;
+  height: 40px;
+}
+#btn-submit {
+  grid-area: bt;
+  cursor: pointer;
+  background: cyan;
+}
+#btn-submit:hover {
+  background: blue;
+  color: whitesmoke;
+}
+/* postion Absolute */
+.absolute {
+  /* il faut metre une position relative pour qu'il reste dans element parent en position absolute sinon il sera par rapport au body. */
+  position: relative;
+}
+#circle1 {
+  height: 80px;
+  width: 80px;
+  background: skyblue;
+  position: absolute;
+  border-radius: 150px;
+  top: 0;
+  right: 0;
+}
+#circle2 {
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  background: rgb(81, 222, 11);
+  border-radius: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  transform: translateY(-50%);
+  top: 50%;
+}
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .grid-container {
+    display: block;
+  }
+  .grid img {
+    width: 40%;
+  }
+}
+@media screen and (max-width: 435px) {
+  h1,
+  h2 {
+    text-align: center;
+  }
+  .flexbox ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  form {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: "i1" "i2" "ta" "bt";
+  }
+  #circle1,
+  #circle2 {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media screen and (max-width: 270px) {
+  textarea,
+  input,
+  .flexbox li {
+    width: 70%;
+    font-size: 0.8rem;
+  }
+  #circle1,
+  #circle2 {
+    width: 20px;
+    height: 20px;
+  }
+}
